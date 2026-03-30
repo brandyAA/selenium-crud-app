@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CRUD Usuarios</title>
+</head>
+<body>
+
+<h2>Usuarios</h2>
+
+<input type="text" id="name" placeholder="Nombre">
+<button id="addBtn" onclick="addUser()">Agregar</button>
+
+<ul id="list"></ul>
+
+<script>
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+function render(){
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    users.forEach((u, i)=>{
+        list.innerHTML += `
+        <li>
+            ${u}
+            <button onclick="deleteUser(${i})">Eliminar</button>
+        </li>`;
+    });
+}
+
+function addUser(){
+    let name = document.getElementById("name").value;
+    users.push(name);
+    localStorage.setItem("users", JSON.stringify(users));
+    render();
+}
+
+function deleteUser(i){
+    users.splice(i,1);
+    localStorage.setItem("users", JSON.stringify(users));
+    render();
+}
+
+render();
+</script>
+
+</body>
+</html>
